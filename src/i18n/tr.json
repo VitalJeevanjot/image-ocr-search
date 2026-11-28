@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "Geri",
+    "close": "Kapat",
+    "apply": "Uygula",
+    "copied": "Panoya kopyalandı",
+    "copyFailed": "Yollar kopyalanamadı."
+  },
+  "home": {
+    "start": "Dizinlemeyi başlat",
+    "help": "Uygulamayı kullanma",
+    "indexed": "Dizinlenen yollar ({count})",
+    "rename": "Yeniden adlandır",
+    "renameIndex": "{name} adını değiştir",
+    "searchIndex": "Dizinde ara",
+    "deleteIndex": "Dizini sil",
+    "deleteTitle": "Dizinlenen veriler silinsin mi?",
+    "deleteFailed": "Dizin silinemedi."
+  },
+  "index": {
+    "pickFolders": "Dizinlenecek klasörleri seç",
+    "copyPaths": "Seçili yolları kopyala",
+    "stop": "Dizinlemeyi durdur",
+    "workers": "OCR işleyicileri: {count}",
+    "addWorker": "OCR işleyicisi ekle",
+    "path": "Yol: {path}",
+    "scanFailed": "Dizinleme tamamlanamadı. Tekrar deneyin.",
+    "reindexFailed": "{name} yeniden dizinlenemedi. Kayıtlı sonuçlar kullanılabilir."
+  },
+  "search": {
+    "byName": "Dosya adına göre bul",
+    "byNameHint": "Dosya adlarında ara",
+    "query": "Arama terimi",
+    "run": "Metin ara",
+    "clear": "Aramayı temizle",
+    "searching": "Aranıyor: {query}",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "jump": "Sayfaya git",
+    "moreInfo": "Daha fazla bilgi",
+    "ocrText": "Tanınan metin",
+    "findInText": "Tanınan metinde ara",
+    "failed": "Arama sonuçları yüklenemedi."
+  },
+  "error": {
+    "notFound": "Sayfa bulunamadı",
+    "home": "Ana sayfaya dön"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "uiLanguage": "Arayüz dili",
+    "systemDefault": "Sistem varsayılanı",
+    "ocrLanguages": "OCR dilleri",
+    "ocrHint": "Taradığınız görsellerdeki dilleri seçin.",
+    "ocrBusy": "Dizinleme bitince OCR dillerini değiştirebilirsiniz.",
+    "download": "{language} indiriliyor… %{percent}",
+    "prepare": "OCR dilleri hazırlanıyor…",
+    "saveFailed": "Dil ayarı kaydedilemedi.",
+    "ocrFailed": "Seçilen OCR dilleri yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "reindexTitle": "Kayıtlı klasörler yeniden dizinlensin mi?",
+    "reindexHint": "Aranabilir metni güncellemek için kayıtlı klasörleri yeni OCR dilleriyle tekrar tarayın.",
+    "reindex": "Kayıtlı klasörleri yeniden dizinle",
+    "reindexOne": "Bu kaydı yeniden dizinle",
+    "later": "Daha sonra"
+  },
+  "dialogs": {
+    "selectImage": "Bir görsel seç",
+    "selectFolders": "Görsel içeren klasörleri seç",
+    "images": "Görseller"
+  },
+  "menu": {
+    "file": "Dosya",
+    "edit": "Düzenle",
+    "view": "Görünüm",
+    "window": "Pencere",
+    "about": "Image Search OCR hakkında",
+    "services": "Servisler",
+    "hide": "Image Search OCR’yi gizle",
+    "hideOthers": "Diğerlerini gizle",
+    "unhide": "Tümünü göster",
+    "quit": "Çık",
+    "close": "Pencereyi kapat",
+    "undo": "Geri al",
+    "redo": "Yinele",
+    "cut": "Kes",
+    "copy": "Kopyala",
+    "paste": "Yapıştır",
+    "pasteAndMatchStyle": "Yapıştır ve biçimi eşleştir",
+    "delete": "Sil",
+    "selectAll": "Tümünü seç",
+    "reload": "Yeniden yükle",
+    "forceReload": "Yeniden yüklemeye zorla",
+    "toggleDevTools": "Geliştirici araçları",
+    "resetZoom": "Gerçek boyut",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "togglefullscreen": "Tam ekranı aç veya kapat",
+    "minimize": "Simge durumuna küçült",
+    "zoom": "Pencereyi büyüt",
+    "front": "Tümünü öne getir"
+  }
+}

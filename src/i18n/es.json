@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "Atrás",
+    "close": "Cerrar",
+    "apply": "Aplicar",
+    "copied": "Copiado al portapapeles",
+    "copyFailed": "No se pudieron copiar las rutas."
+  },
+  "home": {
+    "start": "Empezar a indexar",
+    "help": "Cómo usar la aplicación",
+    "indexed": "Rutas indexadas ({count})",
+    "rename": "Cambiar nombre",
+    "renameIndex": "Cambiar nombre de {name}",
+    "searchIndex": "Buscar en el índice",
+    "deleteIndex": "Eliminar índice",
+    "deleteTitle": "¿Eliminar los datos indexados?",
+    "deleteFailed": "No se pudo eliminar el índice."
+  },
+  "index": {
+    "pickFolders": "Elegir carpetas para indexar",
+    "copyPaths": "Copiar las rutas seleccionadas",
+    "stop": "Detener la indexación",
+    "workers": "Procesos de OCR: {count}",
+    "addWorker": "Añadir un proceso de OCR",
+    "path": "Ruta: {path}",
+    "scanFailed": "No se pudo terminar de indexar. Vuelve a intentarlo.",
+    "reindexFailed": "No se pudo volver a indexar {name}. Sus resultados guardados siguen disponibles."
+  },
+  "search": {
+    "byName": "Buscar por nombre de archivo",
+    "byNameHint": "Buscar nombres de archivo",
+    "query": "Término de búsqueda",
+    "run": "Buscar texto",
+    "clear": "Borrar búsqueda",
+    "searching": "Búsqueda: {query}",
+    "previous": "Página anterior",
+    "next": "Página siguiente",
+    "jump": "Ir a la página",
+    "moreInfo": "Más información",
+    "ocrText": "Texto reconocido",
+    "findInText": "Buscar en el texto reconocido",
+    "failed": "No se pudieron cargar los resultados."
+  },
+  "error": {
+    "notFound": "Página no encontrada",
+    "home": "Ir al inicio"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "uiLanguage": "Idioma de la interfaz",
+    "systemDefault": "Predeterminado del sistema",
+    "ocrLanguages": "Idiomas de OCR",
+    "ocrHint": "Elige los idiomas que aparecen en las imágenes que escaneas.",
+    "ocrBusy": "Puedes cambiar los idiomas de OCR cuando termine la indexación.",
+    "download": "Descargando {language}… {percent} %",
+    "prepare": "Preparando los idiomas de OCR…",
+    "saveFailed": "No se pudo guardar el idioma.",
+    "ocrFailed": "No se pudieron cargar los idiomas de OCR seleccionados. Comprueba tu conexión y vuelve a intentarlo.",
+    "reindexTitle": "¿Volver a indexar las carpetas guardadas?",
+    "reindexHint": "Vuelve a escanear las carpetas guardadas con los nuevos idiomas de OCR para actualizar el texto de búsqueda.",
+    "reindex": "Volver a indexar las carpetas",
+    "reindexOne": "Volver a indexar esta entrada",
+    "later": "Más tarde"
+  },
+  "dialogs": {
+    "selectImage": "Seleccionar una imagen",
+    "selectFolders": "Seleccionar carpetas con imágenes",
+    "images": "Imágenes"
+  },
+  "menu": {
+    "file": "Archivo",
+    "edit": "Editar",
+    "view": "Ver",
+    "window": "Ventana",
+    "about": "Acerca de Image Search OCR",
+    "services": "Servicios",
+    "hide": "Ocultar Image Search OCR",
+    "hideOthers": "Ocultar otras aplicaciones",
+    "unhide": "Mostrar todo",
+    "quit": "Salir",
+    "close": "Cerrar ventana",
+    "undo": "Deshacer",
+    "redo": "Rehacer",
+    "cut": "Cortar",
+    "copy": "Copiar",
+    "paste": "Pegar",
+    "pasteAndMatchStyle": "Pegar con el mismo estilo",
+    "delete": "Eliminar",
+    "selectAll": "Seleccionar todo",
+    "reload": "Recargar",
+    "forceReload": "Forzar recarga",
+    "toggleDevTools": "Herramientas de desarrollo",
+    "resetZoom": "Tamaño real",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "togglefullscreen": "Alternar pantalla completa",
+    "minimize": "Minimizar",
+    "zoom": "Cambiar tamaño de ventana",
+    "front": "Traer todo al frente"
+  }
+}

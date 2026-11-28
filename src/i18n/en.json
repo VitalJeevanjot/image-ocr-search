@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "apply": "Apply",
+    "copied": "Copied to clipboard",
+    "copyFailed": "Could not copy the paths."
+  },
+  "home": {
+    "start": "Start indexing",
+    "help": "How to use the app",
+    "indexed": "Indexed paths ({count})",
+    "rename": "Rename",
+    "renameIndex": "Rename {name}",
+    "searchIndex": "Search index",
+    "deleteIndex": "Delete index",
+    "deleteTitle": "Delete indexed data?",
+    "deleteFailed": "Could not delete the index."
+  },
+  "index": {
+    "pickFolders": "Pick folders to index",
+    "copyPaths": "Copy selected paths",
+    "stop": "Stop indexing",
+    "workers": "OCR workers: {count}",
+    "addWorker": "Add an OCR worker",
+    "path": "Path: {path}",
+    "scanFailed": "Could not finish indexing. Try again.",
+    "reindexFailed": "Could not re-index {name}. Its saved results are still available."
+  },
+  "search": {
+    "byName": "Find by file name",
+    "byNameHint": "Search file names",
+    "query": "Search query",
+    "run": "Search text",
+    "clear": "Clear search",
+    "searching": "Searching: {query}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "jump": "Jump to page",
+    "moreInfo": "More info",
+    "ocrText": "Recognized text",
+    "findInText": "Find in recognized text",
+    "failed": "Could not load search results."
+  },
+  "error": {
+    "notFound": "Page not found",
+    "home": "Go Home"
+  },
+  "settings": {
+    "title": "Settings",
+    "uiLanguage": "Interface language",
+    "systemDefault": "System default",
+    "ocrLanguages": "OCR languages",
+    "ocrHint": "Choose the languages that appear in the images you scan.",
+    "ocrBusy": "You can change OCR languages after indexing finishes.",
+    "download": "Downloading {language}… {percent}%",
+    "prepare": "Preparing OCR languages…",
+    "saveFailed": "Could not save the language setting.",
+    "ocrFailed": "Could not load the selected OCR languages. Check your connection and try again.",
+    "reindexTitle": "Re-index saved folders?",
+    "reindexHint": "Scan your saved folders again with the new OCR languages to update their searchable text.",
+    "reindex": "Re-index saved folders",
+    "reindexOne": "Re-index this entry",
+    "later": "Later"
+  },
+  "dialogs": {
+    "selectImage": "Select an image",
+    "selectFolders": "Select folders with images",
+    "images": "Images"
+  },
+  "menu": {
+    "file": "File",
+    "edit": "Edit",
+    "view": "View",
+    "window": "Window",
+    "about": "About Image Search OCR",
+    "services": "Services",
+    "hide": "Hide Image Search OCR",
+    "hideOthers": "Hide Others",
+    "unhide": "Show All",
+    "quit": "Quit",
+    "close": "Close Window",
+    "undo": "Undo",
+    "redo": "Redo",
+    "cut": "Cut",
+    "copy": "Copy",
+    "paste": "Paste",
+    "pasteAndMatchStyle": "Paste and Match Style",
+    "delete": "Delete",
+    "selectAll": "Select All",
+    "reload": "Reload",
+    "forceReload": "Force Reload",
+    "toggleDevTools": "Developer Tools",
+    "resetZoom": "Actual Size",
+    "zoomIn": "Zoom In",
+    "zoomOut": "Zoom Out",
+    "togglefullscreen": "Toggle Full Screen",
+    "minimize": "Minimize",
+    "zoom": "Zoom Window",
+    "front": "Bring All to Front"
+  }
+}

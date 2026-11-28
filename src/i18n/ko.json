@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "뒤로",
+    "close": "닫기",
+    "apply": "적용",
+    "copied": "클립보드에 복사했습니다",
+    "copyFailed": "경로를 복사하지 못했습니다."
+  },
+  "home": {
+    "start": "색인 생성 시작",
+    "help": "앱 사용 방법",
+    "indexed": "색인된 경로 ({count})",
+    "rename": "이름 변경",
+    "renameIndex": "{name} 이름 변경",
+    "searchIndex": "색인 검색",
+    "deleteIndex": "색인 삭제",
+    "deleteTitle": "색인 데이터를 삭제할까요?",
+    "deleteFailed": "색인을 삭제하지 못했습니다."
+  },
+  "index": {
+    "pickFolders": "색인할 폴더 선택",
+    "copyPaths": "선택한 경로 복사",
+    "stop": "색인 생성 중지",
+    "workers": "OCR 작업자: {count}",
+    "addWorker": "OCR 작업자 추가",
+    "path": "경로: {path}",
+    "scanFailed": "색인 생성을 완료하지 못했습니다. 다시 시도하세요.",
+    "reindexFailed": "{name}의 색인을 다시 만들지 못했습니다. 이전 결과는 계속 사용할 수 있습니다."
+  },
+  "search": {
+    "byName": "파일 이름으로 찾기",
+    "byNameHint": "파일 이름 검색",
+    "query": "검색어",
+    "run": "텍스트 검색",
+    "clear": "검색 지우기",
+    "searching": "검색 중: {query}",
+    "previous": "이전 페이지",
+    "next": "다음 페이지",
+    "jump": "페이지로 이동",
+    "moreInfo": "자세히 보기",
+    "ocrText": "인식된 텍스트",
+    "findInText": "인식된 텍스트에서 찾기",
+    "failed": "검색 결과를 불러오지 못했습니다."
+  },
+  "error": {
+    "notFound": "페이지를 찾을 수 없습니다",
+    "home": "홈으로 이동"
+  },
+  "settings": {
+    "title": "설정",
+    "uiLanguage": "인터페이스 언어",
+    "systemDefault": "시스템 기본값",
+    "ocrLanguages": "OCR 언어",
+    "ocrHint": "스캔할 이미지에 포함된 언어를 선택하세요.",
+    "ocrBusy": "색인 생성이 끝난 뒤 OCR 언어를 변경할 수 있습니다.",
+    "download": "{language} 다운로드 중… {percent}%",
+    "prepare": "OCR 언어 준비 중…",
+    "saveFailed": "언어 설정을 저장하지 못했습니다.",
+    "ocrFailed": "선택한 OCR 언어를 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도하세요.",
+    "reindexTitle": "저장된 폴더의 색인을 다시 만들까요?",
+    "reindexHint": "새로운 OCR 언어로 저장된 폴더를 다시 스캔하여 검색 가능한 텍스트를 업데이트하세요.",
+    "reindex": "저장된 폴더 색인 다시 생성",
+    "reindexOne": "이 항목의 색인 다시 생성",
+    "later": "나중에"
+  },
+  "dialogs": {
+    "selectImage": "이미지 선택",
+    "selectFolders": "이미지가 있는 폴더 선택",
+    "images": "이미지"
+  },
+  "menu": {
+    "file": "파일",
+    "edit": "편집",
+    "view": "보기",
+    "window": "윈도우",
+    "about": "Image Search OCR 정보",
+    "services": "서비스",
+    "hide": "Image Search OCR 가리기",
+    "hideOthers": "기타 가리기",
+    "unhide": "모두 보기",
+    "quit": "종료",
+    "close": "윈도우 닫기",
+    "undo": "실행 취소",
+    "redo": "다시 실행",
+    "cut": "오려두기",
+    "copy": "복사",
+    "paste": "붙여넣기",
+    "pasteAndMatchStyle": "붙여넣고 스타일 일치시킴",
+    "delete": "삭제",
+    "selectAll": "모두 선택",
+    "reload": "새로 고침",
+    "forceReload": "강력 새로 고침",
+    "toggleDevTools": "개발자 도구",
+    "resetZoom": "실제 크기",
+    "zoomIn": "확대",
+    "zoomOut": "축소",
+    "togglefullscreen": "전체 화면 전환",
+    "minimize": "최소화",
+    "zoom": "윈도우 확대",
+    "front": "모두 앞으로 가져오기"
+  }
+}

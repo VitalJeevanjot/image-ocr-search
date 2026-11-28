@@ -10,9 +10,13 @@
     "
   >
     <p class="text-subtitle1 q-ma-sm text-white">
-      Indexed paths ({{ stored_paths.length }}):
+      {{ $t("home.indexed", { count: stored_paths.length }) }}
     </p>
-    <div class="row justify-center" v-for="value in stored_paths" :key="value">
+    <div
+      class="row justify-center"
+      v-for="value in stored_paths"
+      :key="value.uuid"
+    >
       <q-card
         class="q-ma-sm"
         style="
@@ -33,11 +37,12 @@
             @click="openRenameDialog(value)"
             class="bg-grey-10 q-ml-sm"
             size="0.5rem"
-            ><q-tooltip>Edit name</q-tooltip></q-btn
+            :aria-label="$t('home.rename')"
+            ><q-tooltip>{{ $t("home.rename") }}</q-tooltip></q-btn
           ></q-card-section
         >
         <p class="q-ml-md text-grey-5 text-caption">
-          {{ value.date }}
+          {{ displayDate(value.date) }}
         </p>
         <q-card-actions align="right">
           <q-btn
@@ -47,7 +52,21 @@
             round
             @click="goToImageSearch(value)"
             icon="image_search"
-          />
+            :aria-label="$t('home.searchIndex')"
+          >
+            <q-tooltip>{{ $t("home.searchIndex") }}</q-tooltip>
+          </q-btn>
+          <q-btn
+            flat
+            round
+            icon="refresh"
+            class="text-white q-ml-md"
+            :disable="settings.applyingOcr || settings.scanning"
+            :aria-label="$t('settings.reindexOne')"
+            @click="reindex(value.uuid)"
+          >
+            <q-tooltip>{{ $t("settings.reindexOne") }}</q-tooltip>
+          </q-btn>
           <q-btn
             flat
             dense
@@ -55,8 +74,11 @@
             class="text-white bg-red q-ml-md"
             round
             icon="remove"
+            :aria-label="$t('home.deleteIndex')"
             @click="askToRemoveIndexedData(value)"
-          />
+          >
+            <q-tooltip>{{ $t("home.deleteIndex") }}</q-tooltip>
+          </q-btn>
         </q-card-actions>
       </q-card>
     </div>
@@ -66,13 +88,14 @@
     <q-card dark style="min-width: 250px; width: 50vw">
       <q-card-section>
         <div class="row">
-          <div class="text-subtitle1">Delete indexed data.</div>
+          <div class="text-subtitle1">{{ $t("home.deleteTitle") }}</div>
           <q-space />
           <q-btn
             flat
             round
             dense
             icon="close"
+            :aria-label="$t('common.close')"
             color="grey-5 bg-grey-10"
             @click="closeAskForDeletionDialog"
           />
@@ -87,7 +110,7 @@
         class="q-pt-sm text-caption text-white"
         style="white-space: pre-line"
       >
-        {{ pathsToDelete.replace(/,/gi, "\n") }}
+        {{ pathsToDelete }}
       </q-card-section>
       <q-separator dark />
       <q-card-section>
@@ -99,6 +122,7 @@
             size="0.8rem"
             flat
             icon="delete"
+            :aria-label="$t('home.deleteIndex')"
             round
             @click="deleteUUID"
           />
@@ -119,12 +143,15 @@
             dense
             class="q-ml-sm"
             icon="close"
+            :aria-label="$t('common.close')"
             color="grey-5 bg-grey-10"
             @click="renameIndexedDataDialog = false"
           />
         </div>
         <div class="row">
-          <div class="text-caption">Rename: {{ uuidSelectedForRename }}</div>
+          <div class="text-caption">
+            {{ $t("home.renameIndex", { name: uuidSelectedForRename }) }}
+          </div>
         </div>
       </q-card-section>
 
@@ -132,6 +159,7 @@
         <div class="row">
           <q-input
             v-model="add_a_name_text"
+            :aria-label="$t('home.rename')"
             filled
             color="grey-8"
             dark
@@ -139,11 +167,12 @@
           ></q-input>
           <q-btn
             icon="edit"
+            :aria-label="$t('home.rename')"
             class="q-ml-sm bg-grey-8 text-white"
             round
             @click="renameIndexedData"
           >
-            <q-tooltip>Rename</q-tooltip>
+            <q-tooltip>{{ $t("home.rename") }}</q-tooltip>
           </q-btn>
         </div>
       </q-card-section>
@@ -178,55 +207,62 @@
 </style>
 <script>
 import { LocalStorage, Notify } from "quasar";
+import {
+  getSavedIndexes,
+  removeIndex,
+  saveIndex,
+  selectedIndexKey,
+} from "../stores/indexes";
+import { settings } from "../stores/settings";
+
 export default {
-  // name: 'ComponentName',
   data() {
     return {
-      stored_paths: [],
+      settings,
+      stored_paths: getSavedIndexes(),
       askForDeletionDialog: false,
       uuidToDelete: null,
-      pathsToDelete: null,
+      pathsToDelete: "",
       renameIndexedDataDialog: false,
       uuidSelectedForRename: null,
       nameSelectedForRename: null,
-      add_a_name_text: null,
+      add_a_name_text: "",
     };
   },
   methods: {
-    openRenameDialog(val) {
-      this.uuidSelectedForRename = val.uuid;
-      this.nameSelectedForRename = val.name;
+    displayDate(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime())
+        ? value
+        : date.toLocaleString(this.$i18n.locale);
+    },
+    openRenameDialog(index) {
+      this.uuidSelectedForRename = index.uuid;
+      this.nameSelectedForRename = index.name;
+      this.add_a_name_text = "";
       this.renameIndexedDataDialog = true;
     },
     renameIndexedData() {
-      var current_vals = LocalStorage.getItem(
-        this.uuidSelectedForRename + "__££__" + "image_ocr_search1"
+      const index = this.stored_paths.find(
+        ({ uuid }) => uuid === this.uuidSelectedForRename
       );
-      if (this.add_a_name_text) {
-        current_vals =
-          current_vals.split("__££__")[0] +
-          "__££__" +
-          this.add_a_name_text +
-          "__££__" +
-          current_vals.split("__££__")[2];
+      const name = this.add_a_name_text.trim();
+      if (index && name) {
+        saveIndex({ ...index, name });
+        this.stored_paths = getSavedIndexes();
       }
-      LocalStorage.set(
-        this.uuidSelectedForRename + "__££__" + "image_ocr_search1",
-        current_vals
-      );
-      this.fetchData();
       this.renameIndexedDataDialog = false;
-      this.uuidSelectedForRename = "";
-      this.nameSelectedForRename = "";
-      this.add_a_name_text = "";
     },
-    goToImageSearch(value) {
-      LocalStorage.set("current_uuid__££__image_ocr_search2", value.uuid);
+    goToImageSearch(index) {
+      LocalStorage.set(selectedIndexKey, index.uuid);
       this.$router.push("/filesSearch");
     },
-    askToRemoveIndexedData(val) {
-      this.uuidToDelete = val.uuid;
-      this.pathsToDelete = val.paths;
+    reindex(uuid) {
+      this.$router.push({ path: "/filesIndexing", query: { reindex: uuid } });
+    },
+    askToRemoveIndexedData(index) {
+      this.uuidToDelete = index.uuid;
+      this.pathsToDelete = index.folders?.join("\n") ?? index.legacyPaths;
       this.askForDeletionDialog = true;
     },
     closeAskForDeletionDialog() {
@@ -238,45 +274,17 @@ export default {
           .where("uuid")
           .equals(this.uuidToDelete)
           .delete();
-        LocalStorage.remove(`${this.uuidToDelete}__££__image_ocr_search1`);
-      } catch (err) {
-        Notify.create({ message: "Error while deleting: " + err + " ❌" });
+        removeIndex(this.uuidToDelete);
+        this.stored_paths = getSavedIndexes();
+      } catch (error) {
+        console.error(error);
+        Notify.create({
+          type: "negative",
+          message: this.$t("home.deleteFailed"),
+        });
       }
-      this.fetchData();
       this.askForDeletionDialog = false;
     },
-    async fetchData() {
-      var all_stored_paths = LocalStorage.getAll();
-      var all_keys = Object.keys(all_stored_paths);
-
-      this.stored_paths = [];
-      // console.log(all_keys);
-      for (var i = 0; i < all_keys.length; i++) {
-        if (all_keys[i].split("__££__")[1] == "image_ocr_search1") {
-          if (LocalStorage.getItem(all_keys[i]).split("__££__")[1] == " ") {
-            this.stored_paths.push({
-              paths: LocalStorage.getItem(all_keys[i]).split("__££__")[0],
-              name: all_keys[i].split("__££__")[0],
-              date: LocalStorage.getItem(all_keys[i]).split("__££__")[2],
-              uuid: all_keys[i].split("__££__")[0],
-            });
-          } else {
-            this.stored_paths.push({
-              paths: LocalStorage.getItem(all_keys[i]).split("__££__")[0],
-              name: LocalStorage.getItem(all_keys[i]).split("__££__")[1],
-              date: LocalStorage.getItem(all_keys[i]).split("__££__")[2],
-              uuid: all_keys[i].split("__££__")[0],
-            });
-          }
-        }
-      }
-      this.stored_paths = this.stored_paths.sort((a, b) => {
-        return new Date(b.date) - new Date(a.date);
-      });
-    },
-  },
-  mounted() {
-    this.fetchData();
   },
 };
 </script>

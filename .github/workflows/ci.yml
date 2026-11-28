@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: yarn
       # Skip the Electron binary download: lint and unit tests don't need it.
       - run: yarn install --frozen-lockfile --ignore-scripts
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: yarn
       # Full install: Electron's postinstall downloads the app binary.
       - run: yarn install --frozen-lockfile

@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "Zurück",
+    "close": "Schließen",
+    "apply": "Übernehmen",
+    "copied": "In die Zwischenablage kopiert",
+    "copyFailed": "Die Pfade konnten nicht kopiert werden."
+  },
+  "home": {
+    "start": "Indexierung starten",
+    "help": "Hilfe zur App",
+    "indexed": "Indizierte Pfade ({count})",
+    "rename": "Umbenennen",
+    "renameIndex": "{name} umbenennen",
+    "searchIndex": "Index durchsuchen",
+    "deleteIndex": "Index löschen",
+    "deleteTitle": "Indizierte Daten löschen?",
+    "deleteFailed": "Der Index konnte nicht gelöscht werden."
+  },
+  "index": {
+    "pickFolders": "Ordner zum Indizieren auswählen",
+    "copyPaths": "Ausgewählte Pfade kopieren",
+    "stop": "Indexierung stoppen",
+    "workers": "OCR-Worker: {count}",
+    "addWorker": "OCR-Worker hinzufügen",
+    "path": "Pfad: {path}",
+    "scanFailed": "Die Indexierung konnte nicht abgeschlossen werden. Versuche es erneut.",
+    "reindexFailed": "{name} konnte nicht neu indiziert werden. Die gespeicherten Ergebnisse sind weiterhin verfügbar."
+  },
+  "search": {
+    "byName": "Nach Dateiname suchen",
+    "byNameHint": "Dateinamen durchsuchen",
+    "query": "Suchbegriff",
+    "run": "Text suchen",
+    "clear": "Suche löschen",
+    "searching": "Suche: {query}",
+    "previous": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "jump": "Zu einer Seite springen",
+    "moreInfo": "Weitere Informationen",
+    "ocrText": "Erkannter Text",
+    "findInText": "Im erkannten Text suchen",
+    "failed": "Die Suchergebnisse konnten nicht geladen werden."
+  },
+  "error": {
+    "notFound": "Seite nicht gefunden",
+    "home": "Zur Startseite"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "uiLanguage": "Anzeigesprache",
+    "systemDefault": "Systemstandard",
+    "ocrLanguages": "OCR-Sprachen",
+    "ocrHint": "Wähle die Sprachen aus, die in deinen Bildern vorkommen.",
+    "ocrBusy": "Du kannst die OCR-Sprachen nach der Indexierung ändern.",
+    "download": "{language} wird heruntergeladen… {percent} %",
+    "prepare": "OCR-Sprachen werden vorbereitet…",
+    "saveFailed": "Die Spracheinstellung konnte nicht gespeichert werden.",
+    "ocrFailed": "Die ausgewählten OCR-Sprachen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "reindexTitle": "Gespeicherte Ordner neu indizieren?",
+    "reindexHint": "Scanne die gespeicherten Ordner mit den neuen OCR-Sprachen erneut, um den durchsuchbaren Text zu aktualisieren.",
+    "reindex": "Gespeicherte Ordner neu indizieren",
+    "reindexOne": "Eintrag neu indizieren",
+    "later": "Später"
+  },
+  "dialogs": {
+    "selectImage": "Bild auswählen",
+    "selectFolders": "Ordner mit Bildern auswählen",
+    "images": "Bilder"
+  },
+  "menu": {
+    "file": "Datei",
+    "edit": "Bearbeiten",
+    "view": "Ansicht",
+    "window": "Fenster",
+    "about": "Über Image Search OCR",
+    "services": "Dienste",
+    "hide": "Image Search OCR ausblenden",
+    "hideOthers": "Andere ausblenden",
+    "unhide": "Alle einblenden",
+    "quit": "Beenden",
+    "close": "Fenster schließen",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "cut": "Ausschneiden",
+    "copy": "Kopieren",
+    "paste": "Einfügen",
+    "pasteAndMatchStyle": "Einfügen und Stil anpassen",
+    "delete": "Löschen",
+    "selectAll": "Alles auswählen",
+    "reload": "Neu laden",
+    "forceReload": "Erneutes Laden erzwingen",
+    "toggleDevTools": "Entwicklertools",
+    "resetZoom": "Originalgröße",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "togglefullscreen": "Vollbild umschalten",
+    "minimize": "Minimieren",
+    "zoom": "Fenstergröße anpassen",
+    "front": "Alle nach vorne bringen"
+  }
+}

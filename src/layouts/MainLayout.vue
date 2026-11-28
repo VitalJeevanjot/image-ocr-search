@@ -8,57 +8,32 @@
       "
     >
       <q-toolbar>
-        <!-- <q-btn
-          flat
-          dense
-          size="sm"
-          round
-          icon="menu"
-          aria-label="Menu"
-          @click="toggleLeftDrawer"
-        /> -->
-        <q-toolbar-title> Image Search OCR </q-toolbar-title>
+        <q-toolbar-title>{{ $t("appName") }}</q-toolbar-title>
         <q-space />
-        <q-btn round icon="info" dense flat @click="openHelpPage"
-          ><q-tooltip>Learn about the usage of app.</q-tooltip></q-btn
+        <q-btn
+          round
+          icon="settings"
+          dense
+          flat
+          :aria-label="$t('settings.title')"
+          @click="settingsOpen = true"
         >
-        <!-- <div>ocrs</div> -->
-        <!-- <div>characters</div>
-        <div>faces</div> -->
+          <q-tooltip>{{ $t("settings.title") }}</q-tooltip>
+        </q-btn>
+        <q-btn
+          round
+          icon="info"
+          dense
+          flat
+          :aria-label="$t('home.help')"
+          @click="openHelpPage"
+        >
+          <q-tooltip>{{ $t("home.help") }}</q-tooltip>
+        </q-btn>
       </q-toolbar>
     </q-header>
 
-    <!-- <q-drawer
-      v-model="leftDrawerOpen"
-      show-if-above
-      bordered
-      style="background-color: rgb(63, 83, 83); color: white"
-    >
-      <q-list>
-        <div class="row justify-end">
-          <q-btn
-            class="q-mr-sm q-mt-sm"
-            icon="close"
-            dense
-            rounded
-            size="sm"
-            flat
-            @click="toggleLeftDrawer"
-          />
-        </div>
-        <q-item-label header style="padding-top: 5px; color: white">
-          Saved Folders</q-item-label
-        >
-        <q-separator style="background-color: rgb(137, 137, 137)" />
-        <q-item-label header style="color: white">Saved Models</q-item-label>
-
-        <- <EssentialLink
-          v-for="link in essentialLinks"
-          :key="link.title"
-          v-bind="link"
-        /> -> nestedly commented
-      </q-list>
-    </q-drawer> -->
+    <SettingsDialog v-model="settingsOpen" />
 
     <q-page-container>
       <router-view />
@@ -101,102 +76,23 @@ body {
 }
 </style>
 
-<script>
-import { defineComponent, ref } from "vue";
+<script setup>
+import { ref } from "vue";
+import SettingsDialog from "../components/SettingsDialog.vue";
 
-// import EssentialLink from "components/EssentialLink.vue";
-// const linksList = [
-//   {
-//     title: "Docs",
-//     caption: "quasar.dev",
-//     icon: "school",
-//     link: "https://quasar.dev",
-//   },
-//   {
-//     title: "Github",
-//     caption: "github.com/quasarframework",
-//     icon: "code",
-//     link: "https://github.com/quasarframework",
-//   },
-//   {
-//     title: "Discord Chat Channel",
-//     caption: "chat.quasar.dev",
-//     icon: "chat",
-//     link: "https://chat.quasar.dev",
-//   },
-//   {
-//     title: "Forum",
-//     caption: "forum.quasar.dev",
-//     icon: "record_voice_over",
-//     link: "https://forum.quasar.dev",
-//   },
-//   {
-//     title: "Twitter",
-//     caption: "@quasarframework",
-//     icon: "rss_feed",
-//     link: "https://twitter.quasar.dev",
-//   },
-//   {
-//     title: "Facebook",
-//     caption: "@QuasarFramework",
-//     icon: "public",
-//     link: "https://facebook.quasar.dev",
-//   },
-//   {
-//     title: "Quasar Awesome",
-//     caption: "Community Quasar projects",
-//     icon: "favorite",
-//     link: "https://awesome.quasar.dev",
-//   },
-// ];
+const settingsOpen = ref(false);
 
-export default defineComponent({
-  name: "MainLayout",
+if (!window.indexedDb) {
+  window.indexedDb = new Dexie("ImagesSearch");
+  window.indexedDb.version(1).stores({
+    pathsIndexed: "++id, uuid, processed_date, img_path, text_data",
+  });
+}
 
-  components: {
-    // EssentialLink,
-  },
-
-  setup() {
-    const leftDrawerOpen = ref(false);
-
-    return {
-      // essentialLinks: linksList,
-      leftDrawerOpen,
-      toggleLeftDrawer() {
-        leftDrawerOpen.value = !leftDrawerOpen.value;
-      },
-    };
-  },
-  methods: {
-    openHelpPage() {
-      window.open(
-        "https://gist.github.com/VitalJeevanjot/3cb7921cfae09b99de98e04430fb8f85",
-        "_blank"
-      );
-    },
-  },
-  mounted() {
-    window.indexedDb = new Dexie("ImagesSearch");
-    window.indexedDbTrainedData = new Dexie("keyval-store");
-    // window.indexedDb.version(1).stores({
-    //   imagesClassified:
-    //     "++id, uuid, path, top_label, top_confidence, all_labels, all_confidence",
-    //   modelsTrained: "++id, uuid, name, path",
-    // });
-    window.indexedDb.version(1).stores({
-      pathsIndexed: "++id, uuid, processed_date, img_path, text_data",
-      // modelsTrained: "++id, uuid, name, path",
-    });
-    // window.indexedDbTrainedData.version(1).stores({
-    //   keyval: "Key, Value",
-    //   // modelsTrained: "++id, uuid, name, path",
-    // });
-
-    // console.log(readAsArrayBuffer("./eng.traineddata"));
-    // window.indexedDbTrainedData.keyval.add({
-    //   Key: "./eng.traineddata"
-    // })
-  },
-});
+function openHelpPage() {
+  window.open(
+    "https://gist.github.com/VitalJeevanjot/3cb7921cfae09b99de98e04430fb8f85",
+    "_blank"
+  );
+}
 </script>

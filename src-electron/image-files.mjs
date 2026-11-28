@@ -30,13 +30,18 @@ export function isAllowedImagePath(filePath) {
 // path.join builds paths with the right separator for each OS; the old
 // code hard-coded "\\", which only worked on Windows. An unreadable
 // folder or file is skipped, so one bad entry doesn't stop the scan.
-export async function listImageFiles(folderPaths, fs = { readdir, stat }) {
+export async function listImageFiles(
+  folderPaths,
+  fs = { readdir, stat },
+  strict = false
+) {
   const filesPaths = [];
   for (const folder of folderPaths ?? []) {
     let entries;
     try {
       entries = await fs.readdir(folder);
     } catch (err) {
+      if (strict) throw err;
       console.log(`Skipping unreadable folder ${folder}: ${err.message}`);
       continue;
     }
@@ -46,6 +51,7 @@ export async function listImageFiles(folderPaths, fs = { readdir, stat }) {
       try {
         if ((await fs.stat(fullPath)).isFile()) filesPaths.push(fullPath);
       } catch (err) {
+        if (strict) throw err;
         console.log(`Skipping unreadable file ${fullPath}: ${err.message}`);
       }
     }

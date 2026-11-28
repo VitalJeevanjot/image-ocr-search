@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "Kembali",
+    "close": "Tutup",
+    "apply": "Terapkan",
+    "copied": "Disalin ke papan klip",
+    "copyFailed": "Jalur tidak dapat disalin."
+  },
+  "home": {
+    "start": "Mulai pengindeksan",
+    "help": "Cara menggunakan aplikasi",
+    "indexed": "Jalur terindeks ({count})",
+    "rename": "Ganti nama",
+    "renameIndex": "Ganti nama {name}",
+    "searchIndex": "Cari dalam indeks",
+    "deleteIndex": "Hapus indeks",
+    "deleteTitle": "Hapus data yang diindeks?",
+    "deleteFailed": "Indeks tidak dapat dihapus."
+  },
+  "index": {
+    "pickFolders": "Pilih folder untuk diindeks",
+    "copyPaths": "Salin jalur yang dipilih",
+    "stop": "Hentikan pengindeksan",
+    "workers": "Pekerja OCR: {count}",
+    "addWorker": "Tambah pekerja OCR",
+    "path": "Jalur: {path}",
+    "scanFailed": "Pengindeksan tidak dapat diselesaikan. Coba lagi.",
+    "reindexFailed": "{name} tidak dapat diindeks ulang. Hasil yang tersimpan masih tersedia."
+  },
+  "search": {
+    "byName": "Cari berdasarkan nama file",
+    "byNameHint": "Cari nama file",
+    "query": "Kata pencarian",
+    "run": "Cari teks",
+    "clear": "Hapus pencarian",
+    "searching": "Mencari: {query}",
+    "previous": "Halaman sebelumnya",
+    "next": "Halaman berikutnya",
+    "jump": "Buka halaman",
+    "moreInfo": "Info selengkapnya",
+    "ocrText": "Teks yang dikenali",
+    "findInText": "Cari dalam teks yang dikenali",
+    "failed": "Hasil pencarian tidak dapat dimuat."
+  },
+  "error": {
+    "notFound": "Halaman tidak ditemukan",
+    "home": "Kembali ke beranda"
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "uiLanguage": "Bahasa antarmuka",
+    "systemDefault": "Bawaan sistem",
+    "ocrLanguages": "Bahasa OCR",
+    "ocrHint": "Pilih bahasa yang terdapat pada gambar yang Anda pindai.",
+    "ocrBusy": "Anda dapat mengubah bahasa OCR setelah pengindeksan selesai.",
+    "download": "Mengunduh {language}… {percent}%",
+    "prepare": "Menyiapkan bahasa OCR…",
+    "saveFailed": "Pengaturan bahasa tidak dapat disimpan.",
+    "ocrFailed": "Bahasa OCR yang dipilih tidak dapat dimuat. Periksa koneksi dan coba lagi.",
+    "reindexTitle": "Indeks ulang folder yang disimpan?",
+    "reindexHint": "Pindai kembali folder yang disimpan dengan bahasa OCR baru untuk memperbarui teks yang dapat dicari.",
+    "reindex": "Indeks ulang folder yang disimpan",
+    "reindexOne": "Indeks ulang entri ini",
+    "later": "Nanti"
+  },
+  "dialogs": {
+    "selectImage": "Pilih gambar",
+    "selectFolders": "Pilih folder yang berisi gambar",
+    "images": "Gambar"
+  },
+  "menu": {
+    "file": "Berkas",
+    "edit": "Edit",
+    "view": "Tampilan",
+    "window": "Jendela",
+    "about": "Tentang Image Search OCR",
+    "services": "Layanan",
+    "hide": "Sembunyikan Image Search OCR",
+    "hideOthers": "Sembunyikan aplikasi lain",
+    "unhide": "Tampilkan semua",
+    "quit": "Keluar",
+    "close": "Tutup jendela",
+    "undo": "Urungkan",
+    "redo": "Ulangi",
+    "cut": "Potong",
+    "copy": "Salin",
+    "paste": "Tempel",
+    "pasteAndMatchStyle": "Tempel dan sesuaikan gaya",
+    "delete": "Hapus",
+    "selectAll": "Pilih semua",
+    "reload": "Muat ulang",
+    "forceReload": "Paksa muat ulang",
+    "toggleDevTools": "Alat pengembang",
+    "resetZoom": "Ukuran sebenarnya",
+    "zoomIn": "Perbesar",
+    "zoomOut": "Perkecil",
+    "togglefullscreen": "Alihkan layar penuh",
+    "minimize": "Minimalkan",
+    "zoom": "Ubah ukuran jendela",
+    "front": "Bawa semua ke depan"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "Indietro",
+    "close": "Chiudi",
+    "apply": "Applica",
+    "copied": "Copiato negli appunti",
+    "copyFailed": "Impossibile copiare i percorsi."
+  },
+  "home": {
+    "start": "Avvia indicizzazione",
+    "help": "Come usare l’app",
+    "indexed": "Percorsi indicizzati ({count})",
+    "rename": "Rinomina",
+    "renameIndex": "Rinomina {name}",
+    "searchIndex": "Cerca nell’indice",
+    "deleteIndex": "Elimina indice",
+    "deleteTitle": "Eliminare i dati indicizzati?",
+    "deleteFailed": "Impossibile eliminare l’indice."
+  },
+  "index": {
+    "pickFolders": "Scegli cartelle da indicizzare",
+    "copyPaths": "Copia i percorsi selezionati",
+    "stop": "Interrompi indicizzazione",
+    "workers": "Processi OCR: {count}",
+    "addWorker": "Aggiungi un processo OCR",
+    "path": "Percorso: {path}",
+    "scanFailed": "Impossibile completare l’indicizzazione. Riprova.",
+    "reindexFailed": "Impossibile reindicizzare {name}. I risultati salvati sono ancora disponibili."
+  },
+  "search": {
+    "byName": "Cerca per nome del file",
+    "byNameHint": "Cerca nei nomi dei file",
+    "query": "Termine di ricerca",
+    "run": "Cerca testo",
+    "clear": "Cancella ricerca",
+    "searching": "Ricerca: {query}",
+    "previous": "Pagina precedente",
+    "next": "Pagina successiva",
+    "jump": "Vai alla pagina",
+    "moreInfo": "Altre informazioni",
+    "ocrText": "Testo riconosciuto",
+    "findInText": "Cerca nel testo riconosciuto",
+    "failed": "Impossibile caricare i risultati."
+  },
+  "error": {
+    "notFound": "Pagina non trovata",
+    "home": "Torna alla home"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "uiLanguage": "Lingua dell’interfaccia",
+    "systemDefault": "Predefinita del sistema",
+    "ocrLanguages": "Lingue OCR",
+    "ocrHint": "Scegli le lingue presenti nelle immagini da analizzare.",
+    "ocrBusy": "Puoi cambiare le lingue OCR al termine dell’indicizzazione.",
+    "download": "Download di {language}… {percent}%",
+    "prepare": "Preparazione delle lingue OCR…",
+    "saveFailed": "Impossibile salvare la lingua scelta.",
+    "ocrFailed": "Impossibile caricare le lingue OCR selezionate. Verifica la connessione e riprova.",
+    "reindexTitle": "Reindicizzare le cartelle salvate?",
+    "reindexHint": "Analizza di nuovo le cartelle salvate con le nuove lingue OCR per aggiornare il testo ricercabile.",
+    "reindex": "Reindicizza le cartelle salvate",
+    "reindexOne": "Reindicizza questa voce",
+    "later": "Più tardi"
+  },
+  "dialogs": {
+    "selectImage": "Seleziona un’immagine",
+    "selectFolders": "Seleziona cartelle con immagini",
+    "images": "Immagini"
+  },
+  "menu": {
+    "file": "File",
+    "edit": "Modifica",
+    "view": "Vista",
+    "window": "Finestra",
+    "about": "Informazioni su Image Search OCR",
+    "services": "Servizi",
+    "hide": "Nascondi Image Search OCR",
+    "hideOthers": "Nascondi le altre",
+    "unhide": "Mostra tutte",
+    "quit": "Esci",
+    "close": "Chiudi finestra",
+    "undo": "Annulla",
+    "redo": "Ripristina",
+    "cut": "Taglia",
+    "copy": "Copia",
+    "paste": "Incolla",
+    "pasteAndMatchStyle": "Incolla e adatta lo stile",
+    "delete": "Elimina",
+    "selectAll": "Seleziona tutto",
+    "reload": "Ricarica",
+    "forceReload": "Forza ricarica",
+    "toggleDevTools": "Strumenti per sviluppatori",
+    "resetZoom": "Dimensioni effettive",
+    "zoomIn": "Aumenta zoom",
+    "zoomOut": "Riduci zoom",
+    "togglefullscreen": "Attiva o disattiva schermo intero",
+    "minimize": "Riduci a icona",
+    "zoom": "Ingrandisci finestra",
+    "front": "Porta tutto in primo piano"
+  }
+}
