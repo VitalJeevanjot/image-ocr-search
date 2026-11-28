@@ -1,6 +1,5 @@
 <template>
   <q-page padding>
-    <!-- content -->
     <q-page-sticky position="top-left" :offset="[18, 18]">
       <q-btn
         class="text-white self-center"
@@ -8,246 +7,280 @@
         flat
         icon="arrow_back"
         rounded
+        :disable="stopping"
+        :aria-label="$t('common.back')"
         @click="stopAndGoBack"
       />
-      <q-space />
-      <!-- <span class="self-center text-white text-title q-mr-lg">
-        Image search
-      </span>
-      <q-space /> -->
     </q-page-sticky>
-    <div class="row justify-center" id="container">
+
+    <div class="row justify-center">
       <q-btn
-        v-if="!start_indexing"
+        v-if="!running"
         icon="folder_open"
         id="button_main"
         round
-        style="text-transform: capitalize"
         unelevated
-        @click="selectFolderToSearchFromAndSearch"
-        ><q-tooltip>Pick folder to start indexing.</q-tooltip></q-btn
+        :disable="selecting || settings.applyingOcr"
+        :aria-label="$t('index.pickFolders')"
+        @click="pickFolders"
       >
+        <q-tooltip>{{ $t("index.pickFolders") }}</q-tooltip>
+      </q-btn>
       <q-btn
+        v-if="folders.length"
         icon="content_paste"
         round
         unelevated
         size="sm"
-        class="self-center q-ml-sm text-grey-2"
-        style="background-color: rgb(49, 49, 49)"
-        v-if="selectedFoldersToSearchFrom"
-        @click="copyPickedPath(selectedFoldersToSearchFrom)"
-        ><q-tooltip>Copy Picked Path(s)</q-tooltip></q-btn
+        class="self-center q-ml-sm text-grey-2 bg-grey-10"
+        :aria-label="$t('index.copyPaths')"
+        @click="copyPaths"
       >
-    </div>
-    <!-- <div
-      class="row justify-center q-mt-sm"
-      id="container"
-      v-if="selectedImageToSearch"
-    >
-      <q-btn
-        round
-        icon="search"
-        style="text-transform: capitalize"
-        id="button_main"
-        @click="selectFolderToSearchFromAndSearch"
-      >
-        <q-tooltip>Select folder to search from and Start search</q-tooltip>
+        <q-tooltip>{{ $t("index.copyPaths") }}</q-tooltip>
       </q-btn>
-    </div> -->
-    <div class="row justify-center q-mt-lg" v-if="start_indexing">
+    </div>
+
+    <div v-if="running" class="row justify-center q-mt-lg">
       <q-btn
         dense
         round
         size="0.5rem"
         icon="close"
         class="bg-red-9 text-white"
+        :disable="stopping"
+        :aria-label="$t('index.stop')"
         @click="stopAndGoBack"
-        ><q-tooltip>Stop processing</q-tooltip></q-btn
       >
+        <q-tooltip>{{ $t("index.stop") }}</q-tooltip>
+      </q-btn>
     </div>
     <div class="row justify-center q-mt-xs">
       <q-circular-progress
         show-value
         class="text-white q-ma-md"
-        :value="progress_value"
+        :value="progress"
         size="90px"
         :thickness="0.2"
         color="grey-7"
         center-color="grey-9"
         track-color="transparent"
       >
-        {{ progress_value }}%
+        {{ progress }}%
       </q-circular-progress>
     </div>
-    <div class="row justify-center q-mt-sm" v-if="start_indexing">
-      <q-spinner color="grey-8" size="1rem" />
+    <div v-if="running" class="row justify-center q-mt-sm">
+      <OcrModelProgress v-if="workerCount === 0" class="text-grey-4" />
+      <q-spinner v-else color="grey-8" size="1rem" />
     </div>
     <div class="row justify-center q-mt-sm">
-      <p class="text-caption text-grey-7">
-        {{ processed_files }} / {{ total_selected_files }}
-      </p>
+      <p class="text-caption text-grey-5">{{ processed }} / {{ total }}</p>
     </div>
-    <div
-      class="row justify-center q-mt-sm items-center"
-      v-if="currentWorkers > 0"
-    >
-      <span class="text-caption text-grey-1"
-        >Workers: {{ currentWorkers }}</span
-      >
+    <div v-if="workerCount > 0" class="row justify-center q-mt-sm items-center">
+      <span class="text-caption text-grey-1">{{
+        $t("index.workers", { count: workerCount })
+      }}</span>
       <q-btn
         class="text-white bg-grey-10 q-ml-sm"
         dense
         icon="add"
         squared
-        @click="increaseWorker"
+        :aria-label="$t('index.addWorker')"
+        :disable="addingWorker || stopping"
+        @click="increaseWorkers"
       />
     </div>
     <div
+      v-for="folder in folders"
+      :key="folder"
       class="row justify-center q-mt-sm"
-      id="container"
-      v-for="path in selectedFoldersToSearchFrom"
-      :key="path"
     >
-      <p class="text-caption self-center q-ml-sm text-grey">Path: {{ path }}</p>
+      <p class="text-caption self-center q-ml-sm text-grey">
+        {{ $t("index.path", { path: folder }) }}
+      </p>
     </div>
   </q-page>
 </template>
 
-<script>
-import { Notify, copyToClipboard, LocalStorage } from "quasar";
+<script setup>
+import { computed, onUnmounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { useI18n } from "vue-i18n";
+import { Notify, copyToClipboard } from "quasar";
+import OcrModelProgress from "../components/OcrModelProgress.vue";
+import { getIndexFolders, getSavedIndexes, saveIndex } from "../stores/indexes";
+import { settings } from "../stores/settings";
 
-export default {
-  name: "FilesSearch",
-  data() {
-    return {
-      selectedFoldersToSearchFrom: null,
-      selectedFilePaths: null,
-      searchedImages: 0,
-      progress_value: 0,
-      processed_files: 0,
-      total_selected_files: 0,
-      start_indexing: false,
-      currentWorkers: 0,
-    };
-  },
-  async mounted() {
-    await window.imgSearchAPI.terminateWorker();
-    await this.getNumberOfWorkers();
-  },
-  methods: {
-    async stopAndGoBack() {
-      this.start_indexing = false;
-      await window.imgSearchAPI.terminateWorker();
-      this.$router.back();
-    },
-    async increaseWorker() {
-      this.currentWorkers = await window.imgSearchAPI.increaseWorkerByOne();
-    },
-    async getNumberOfWorkers() {
-      this.currentWorkers = await window.imgSearchAPI.getTotalNumberOfWorkers();
-      // console.log(this.currentWorkers);
-    },
-    async copyPickedPath(path) {
-      if (!path) {
-        Notify.create({ message: "⚠️ Please select a path first" });
-        return;
-      }
-      copyToClipboard(path)
-        .then(() => {
-          // success!
-          Notify.create({ message: "📋 Copied to clipboard" });
-        })
-        .catch(() => {
-          // fail
-          Notify.create({ message: error?.toString() + " " + "❌" });
-        });
-    },
-    // async selectSourceImageFile() {
-    //   this.selectedImageToSearch = await window.imgSearchAPI.selectFile();
-    //   this.searchImages();
-    // },
-    async selectFolderToSearchFromAndSearch() {
-      const { filesPaths, folderPaths } =
-        await window.imgSearchAPI.openFolder();
-      // console.log(filesPaths);
-      // console.log(folderPaths);
-      this.selectedFoldersToSearchFrom = folderPaths;
-      this.selectedFilePaths = filesPaths;
-      if (filesPaths) {
-        this.start_indexing = true;
-        await window.imgSearchAPI.startWorker();
-        await this.getNumberOfWorkers();
-        this.startIndexing();
-      }
-      // this.searchImages(filesPaths);
-    },
+const api = window.imgSearchAPI;
+const route = useRoute();
+const router = useRouter();
+const { t } = useI18n();
 
-    async startIndexing() {
-      this.total_selected_files = this.selectedFilePaths.length;
-      this.progress_value = 0;
-      var _uuid = crypto.randomUUID();
-      var n_d = new Date();
-      // uuid -> paths, name, date
-      LocalStorage.set(
-        _uuid.toString() + "__££__" + "image_ocr_search1",
-        this.selectedFoldersToSearchFrom +
-          "__££__" +
-          " " +
-          "__££__" +
-          n_d.toLocaleString()
+const folders = ref([]);
+const total = ref(0);
+const processed = ref(0);
+const workerCount = ref(0);
+const addingWorker = ref(false);
+const selecting = ref(false);
+const stopping = ref(false);
+const running = ref(false);
+const progress = computed(() =>
+  total.value ? Math.floor((processed.value * 100) / total.value) : 0
+);
+let scanTask;
+let leaving = false;
+
+function notifyError(error, key, values) {
+  console.error(error);
+  Notify.create({ type: "negative", message: t(key, values ?? {}) });
+}
+
+async function copyPaths() {
+  try {
+    await copyToClipboard(folders.value.join("\n"));
+    Notify.create({ message: t("common.copied") });
+  } catch (error) {
+    notifyError(error, "common.copyFailed");
+  }
+}
+
+async function pickFolders() {
+  if (selecting.value || running.value || settings.applyingOcr) return;
+  selecting.value = true;
+  try {
+    const result = await api.openFolder();
+    if (result && !leaving)
+      startScan([{ folders: result.folderPaths, images: result.filesPaths }]);
+  } catch (error) {
+    notifyError(error, "index.scanFailed");
+  } finally {
+    selecting.value = false;
+  }
+}
+
+async function stopAndGoBack() {
+  if (leaving) return;
+  leaving = true;
+  stopping.value = true;
+  await scanTask;
+  router.back();
+}
+
+async function increaseWorkers() {
+  addingWorker.value = true;
+  try {
+    workerCount.value = await api.increaseWorkerByOne();
+  } catch (error) {
+    notifyError(error, "index.scanFailed");
+  } finally {
+    addingWorker.value = false;
+  }
+}
+
+function startScan(jobs) {
+  if (!jobs.length || settings.scanning || settings.applyingOcr) return;
+  running.value = true;
+  settings.scanning = true;
+  scanTask = scanJobs(jobs);
+}
+
+async function scanJobs(jobs) {
+  processed.value = 0;
+  total.value = 0;
+  try {
+    settings.ocrDownload = null;
+    const started = await api.startWorker();
+    settings.ocrDownload = null;
+    workerCount.value = started.workerCount;
+    settings.ocrLanguages = started.ocrLanguages;
+    for (const job of jobs) {
+      if (leaving) break;
+      try {
+        const paths = job.folders ?? (await getIndexFolders(job.index));
+        const images = job.images ?? (await api.listIndexImages(paths));
+        await scanFolder(paths, images, job.index);
+      } catch (error) {
+        notifyError(
+          error,
+          job.index ? "index.reindexFailed" : "index.scanFailed",
+          { name: job.index?.name }
+        );
+      }
+    }
+  } catch (error) {
+    notifyError(error, "index.scanFailed");
+  } finally {
+    try {
+      await api.terminateWorker();
+    } catch (error) {
+      notifyError(error, "index.scanFailed");
+    } finally {
+      workerCount.value = 0;
+      settings.ocrDownload = null;
+      settings.scanning = false;
+      running.value = false;
+    }
+  }
+}
+
+async function scanFolder(paths, images, existing) {
+  folders.value = paths;
+  total.value = images.length;
+  processed.value = 0;
+  if (leaving) return;
+
+  const uuid = crypto.randomUUID();
+  const date = new Date().toISOString();
+  const details = {
+    folders: paths,
+    date,
+    ocrLanguages: [...settings.ocrLanguages],
+  };
+  const table = window.indexedDb.pathsIndexed;
+  if (!existing) saveIndex({ ...details, uuid, name: uuid });
+
+  try {
+    for (let offset = 0; offset < images.length && !leaving; ) {
+      const batch = images.slice(offset, offset + workerCount.value);
+      const texts = await api.processImg(batch);
+      if (leaving) break;
+      await table.bulkAdd(
+        batch.map((img_path, i) => ({
+          uuid,
+          img_path,
+          text_data: texts[i],
+          processed_date: date,
+        }))
       );
-      // initialize worker
-      // const worker = await Tesseract.createWorker({
-      //   langPath: "../../public/languageData",
-      // });
-      // await worker.load();
-      // await worker.loadLanguage("eng");
-      // await worker.initialize("eng");
+      offset += batch.length;
+      processed.value = offset;
+    }
 
-      for (var i = 0; i < this.selectedFilePaths.length; i++) {
-        if (this.start_indexing == false) {
-          break;
-        }
-        // console.log("------------------");
-        // console.log(i);
-        // console.log("------------------");
-        // const {
-        //   data: { text },
-        // } = await worker.recognize(imgDataUrlSource);
-        var text = [];
-        var paths = [];
-        var leftover = this.selectedFilePaths.length - i;
-        var current_workers =
-          leftover > this.currentWorkers ? this.currentWorkers : leftover;
-        for (var j = 0; j < current_workers; j++) {
-          paths.push(this.selectedFilePaths[i + j]);
-        }
-        i = i + (current_workers - 1);
-        text = await window.imgSearchAPI.processImg(paths);
-        // console.log(text);
-        for (var k = 0; k < current_workers; k++) {
-          this.progress_value = parseInt(
-            ((i + 1) / this.selectedFilePaths.length) * 100
-          );
-          var d = new Date();
-          await window.indexedDb.pathsIndexed.add({
-            uuid: _uuid,
-            processed_date: d.toLocaleString(),
-            img_path: paths[k],
-            text_data: text[k],
-          });
-          this.processed_files = i + 1;
-          // console.log(text[k]);
-        }
-        // console.log(text);
-      }
-      if (this.start_indexing == true) {
-        this.start_indexing = false;
-        await window.imgSearchAPI.terminateWorker();
-      }
-      // terminate worker
-      // await worker.terminate();
-    },
+    if (existing && !leaving) {
+      await window.indexedDb.transaction("rw", table, async () => {
+        await table.where("uuid").equals(existing.uuid).delete();
+        await table.where("uuid").equals(uuid).modify({ uuid: existing.uuid });
+      });
+      saveIndex({ ...details, uuid: existing.uuid, name: existing.name });
+    }
+  } finally {
+    if (existing) await table.where("uuid").equals(uuid).delete();
+  }
+}
+
+watch(
+  () => route.query.reindex,
+  (request) => {
+    if (typeof request !== "string" || route.path !== "/filesIndexing") return;
+    const jobs = getSavedIndexes()
+      .filter(({ uuid }) => request === "all" || uuid === request)
+      .map((index) => ({ index }));
+    void router.replace({ path: "/filesIndexing" });
+    startScan(jobs);
   },
-};
+  { immediate: true }
+);
+
+onUnmounted(() => {
+  leaving = true;
+});
 </script>

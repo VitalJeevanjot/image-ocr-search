@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "Retour",
+    "close": "Fermer",
+    "apply": "Appliquer",
+    "copied": "Copié dans le presse-papiers",
+    "copyFailed": "Impossible de copier les chemins."
+  },
+  "home": {
+    "start": "Démarrer l’indexation",
+    "help": "Comment utiliser l’application",
+    "indexed": "Chemins indexés ({count})",
+    "rename": "Renommer",
+    "renameIndex": "Renommer {name}",
+    "searchIndex": "Rechercher dans l’index",
+    "deleteIndex": "Supprimer l’index",
+    "deleteTitle": "Supprimer les données indexées ?",
+    "deleteFailed": "Impossible de supprimer l’index."
+  },
+  "index": {
+    "pickFolders": "Choisir les dossiers à indexer",
+    "copyPaths": "Copier les chemins sélectionnés",
+    "stop": "Arrêter l’indexation",
+    "workers": "Processus OCR : {count}",
+    "addWorker": "Ajouter un processus OCR",
+    "path": "Chemin : {path}",
+    "scanFailed": "Impossible de terminer l’indexation. Réessayez.",
+    "reindexFailed": "Impossible de réindexer {name}. Les résultats enregistrés restent disponibles."
+  },
+  "search": {
+    "byName": "Rechercher par nom de fichier",
+    "byNameHint": "Rechercher les noms de fichiers",
+    "query": "Terme de recherche",
+    "run": "Rechercher du texte",
+    "clear": "Effacer la recherche",
+    "searching": "Recherche : {query}",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "jump": "Aller à la page",
+    "moreInfo": "Plus d’informations",
+    "ocrText": "Texte reconnu",
+    "findInText": "Rechercher dans le texte reconnu",
+    "failed": "Impossible de charger les résultats."
+  },
+  "error": {
+    "notFound": "Page introuvable",
+    "home": "Retour à l’accueil"
+  },
+  "settings": {
+    "title": "Paramètres",
+    "uiLanguage": "Langue de l’interface",
+    "systemDefault": "Langue du système",
+    "ocrLanguages": "Langues de reconnaissance",
+    "ocrHint": "Choisissez les langues présentes dans les images à analyser.",
+    "ocrBusy": "Vous pouvez changer les langues de reconnaissance à la fin de l’indexation.",
+    "download": "Téléchargement de {language}… {percent} %",
+    "prepare": "Préparation des langues de reconnaissance…",
+    "saveFailed": "Impossible d’enregistrer la langue choisie.",
+    "ocrFailed": "Impossible de charger les langues de reconnaissance choisies. Vérifiez votre connexion et réessayez.",
+    "reindexTitle": "Réindexer les dossiers enregistrés ?",
+    "reindexHint": "Analysez à nouveau les dossiers enregistrés avec les nouvelles langues pour actualiser le texte de recherche.",
+    "reindex": "Réindexer les dossiers enregistrés",
+    "reindexOne": "Réindexer cette entrée",
+    "later": "Plus tard"
+  },
+  "dialogs": {
+    "selectImage": "Sélectionner une image",
+    "selectFolders": "Sélectionner les dossiers contenant des images",
+    "images": "Images"
+  },
+  "menu": {
+    "file": "Fichier",
+    "edit": "Édition",
+    "view": "Présentation",
+    "window": "Fenêtre",
+    "about": "À propos d’Image Search OCR",
+    "services": "Services",
+    "hide": "Masquer Image Search OCR",
+    "hideOthers": "Masquer les autres",
+    "unhide": "Tout afficher",
+    "quit": "Quitter",
+    "close": "Fermer la fenêtre",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "cut": "Couper",
+    "copy": "Copier",
+    "paste": "Coller",
+    "pasteAndMatchStyle": "Coller et adapter le style",
+    "delete": "Supprimer",
+    "selectAll": "Tout sélectionner",
+    "reload": "Recharger",
+    "forceReload": "Forcer le rechargement",
+    "toggleDevTools": "Outils de développement",
+    "resetZoom": "Taille réelle",
+    "zoomIn": "Agrandir",
+    "zoomOut": "Réduire",
+    "togglefullscreen": "Basculer en plein écran",
+    "minimize": "Réduire la fenêtre",
+    "zoom": "Zoom de la fenêtre",
+    "front": "Tout ramener au premier plan"
+  }
+}

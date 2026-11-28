@@ -7,6 +7,7 @@
         flat
         icon="arrow_back"
         rounded
+        :aria-label="$t('common.back')"
         @click="$router.back()"
       />
     </q-page-sticky>
@@ -16,15 +17,16 @@
         v-model="isSearchByFileNameOn"
         icon="abc"
         @update:model-value="updateSearchStatus"
-        label="Find by file name"
+        :label="$t('search.byName')"
         style="color: white"
       >
-        <q-tooltip class="text-subtitle1"
-          >Search by file name instead</q-tooltip
-        >
+        <q-tooltip class="text-subtitle1">{{
+          $t("search.byNameHint")
+        }}</q-tooltip>
       </q-toggle>
       <q-input
         v-model="search_text"
+        :aria-label="$t('search.query')"
         @update:model-value="updateSearchStatus"
         @keyup.enter="
           inSearchMode == false ? searchImagesWithText() : clearSearchMode()
@@ -38,26 +40,25 @@
       ></q-input>
       <q-btn
         :icon="inSearchMode == false ? 'search' : 'close'"
+        :aria-label="$t(inSearchMode ? 'search.clear' : 'search.run')"
         class="q-ml-sm bg-grey-8 text-white"
         round
         @click="
           inSearchMode == false ? searchImagesWithText() : clearSearchMode()
         "
       >
-        <q-tooltip>Search text</q-tooltip>
+        <q-tooltip>{{
+          $t(inSearchMode ? "search.clear" : "search.run")
+        }}</q-tooltip>
       </q-btn>
     </div>
     <div class="row justify-center q-mt-xs">
       <span class="text-caption text-grey-3" v-if="inSearchMode">
-        Searching: {{ search_text }}</span
+        {{ $t("search.searching", { query: search_text }) }}</span
       >
     </div>
 
-    <q-page-sticky
-      position="top-right"
-      :offset="[18, 18]"
-      style="z-index: 10000"
-    >
+    <q-page-sticky position="top-right" :offset="[18, 18]" style="z-index: 1">
       <div
         style="
           background-color: rgb(42, 42, 42);
@@ -77,7 +78,8 @@
           dense
           icon="arrow_back"
           squared
-          :disable="disableMoveBackwards"
+          :aria-label="$t('search.previous')"
+          :disable="currentPage <= 0"
           @click="decrementPage"
         />
         <q-btn
@@ -85,13 +87,15 @@
           dense
           icon="arrow_forward"
           squared
-          :disable="disableMoveForwards"
+          :aria-label="$t('search.next')"
+          :disable="currentPage + 1 >= totalPages"
           @click="incrementPage"
         />
         <q-btn
           class="text-white self-center bg-grey-10 q-ml-sm"
           dense
           icon="double_arrow"
+          :aria-label="$t('search.jump')"
           squared
           @click="pageJumperDialog = true"
         />
@@ -109,6 +113,7 @@
             <q-img
               class="self-start"
               :src="thumbnails[index]"
+              :alt="nameOf(path)"
               @click="openImage(path)"
               style="height: 20vh; width: 20vw; border: 2px solid #efefef"
             />
@@ -118,16 +123,17 @@
               size="0.8rem"
               flat
               icon="info"
+              :aria-label="$t('search.moreInfo')"
               rounded
               @click="openImageInfoDialog(index)"
-              ><q-tooltip>More info.</q-tooltip></q-btn
+              ><q-tooltip>{{ $t("search.moreInfo") }}</q-tooltip></q-btn
             >
           </div>
           <p
             style="width: 20vw; overflow-wrap: break-word"
             class="text-white q-pt-sm"
           >
-            {{ path.split("\\").pop() }}
+            {{ nameOf(path) }}
           </p>
         </div>
       </div>
@@ -137,13 +143,14 @@
       <q-card dark style="min-width: 250px; width: 50vw">
         <q-card-section>
           <div class="row">
-            <div class="text-subtitle1">Image text data.</div>
+            <div class="text-subtitle1">{{ $t("search.ocrText") }}</div>
             <q-space />
             <q-btn
               flat
               round
               dense
               icon="close"
+              :aria-label="$t('common.close')"
               color="grey-5 bg-grey-10"
               @click="closeImageInfoDialog"
             />
@@ -158,6 +165,7 @@
           <div class="row">
             <q-input
               v-model="search_local_text"
+              :aria-label="$t('search.findInText')"
               @update:model-value="setTextStatus"
               @keyup.enter="highlightSearchedText"
               ref="local_search"
@@ -173,6 +181,9 @@
               size="0.8rem"
               flat
               :icon="searchingLocalText ? 'close' : 'search'"
+              :aria-label="
+                $t(searchingLocalText ? 'search.clear' : 'search.findInText')
+              "
               round
               @click="highlightSearchedText"
             />
@@ -188,7 +199,7 @@
       <q-card dark>
         <q-card-section>
           <div class="row">
-            <div class="text-subtitle1">Jump to page:</div>
+            <div class="text-subtitle1">{{ $t("search.jump") }}</div>
             <q-space />
             <q-btn
               flat
@@ -196,6 +207,7 @@
               dense
               class="q-ml-sm"
               icon="close"
+              :aria-label="$t('common.close')"
               color="grey-5 bg-grey-10"
               @click="pageJumperDialog = false"
             />
@@ -206,6 +218,7 @@
           <div class="row">
             <q-input
               v-model="jumpToPageValue"
+              :aria-label="$t('search.jump')"
               filled
               min="1"
               type="number"
@@ -215,11 +228,12 @@
             ></q-input>
             <q-btn
               icon="auto_stories"
+              :aria-label="$t('search.jump')"
               class="q-ml-sm bg-grey-8 text-white"
               round
               @click="jumpToPageFunction"
             >
-              <q-tooltip>Jump to page {{ jumpToPageValue }}</q-tooltip>
+              <q-tooltip>{{ $t("search.jump") }}</q-tooltip>
             </q-btn>
           </div>
         </q-card-section>
@@ -240,7 +254,10 @@
 </style>
 
 <script>
-import { LocalStorage } from "quasar";
+import { LocalStorage, Notify } from "quasar";
+import { getSavedIndexes, selectedIndexKey } from "../stores/indexes";
+import { DEFAULT_LOCALE, languages } from "../i18n/locales.mjs";
+import { makeTextMatcher } from "../stores/ocr-search.mjs";
 export default {
   name: "SearchFromImages",
   data() {
@@ -253,7 +270,6 @@ export default {
       currentPage: 0,
       totalPages: 0,
       imagesPaths: [],
-      imagesCount: 0,
       thumbnails: [],
       textData: [],
       currentIndex: 0,
@@ -261,8 +277,7 @@ export default {
       searchingLocalText: false,
       pageJumperDialog: false,
       jumpToPageValue: 1,
-      disableMoveForwards: false,
-      disableMoveBackwards: false,
+      searchRequest: 0,
       inSearchMode: false,
       isSearchByFileNameOn: false,
     };
@@ -296,7 +311,7 @@ export default {
     },
     jumpToPageFunction() {
       if (this.jumpToPageValue > this.totalPages) {
-        this.currentPage = parseInt(this.totalPages) - 1;
+        this.currentPage = Math.max(0, this.totalPages - 1);
       } else if (this.jumpToPageValue < 1) {
         this.currentPage = 0;
       } else {
@@ -327,25 +342,8 @@ export default {
       window.imgSearchAPI.searchTextInApp(this.search_local_text);
       this.searchingLocalText = true;
     },
-    disableEnableMovingButtons() {
-      // for brief moment to avoid ui conflicts
-      this.disableMoveForwards = true;
-      this.disableMoveBackwards = true;
-      setTimeout(() => {
-        if (this.currentPage + 1 >= this.totalPages && this.totalPages > 1) {
-          this.disableMoveForwards = true;
-          this.disableMoveBackwards = false;
-          // console.log("1----");
-        } else if (this.currentPage + 1 <= 1 && this.totalPages > 1) {
-          this.disableMoveForwards = false;
-          this.disableMoveBackwards = true;
-          // console.log("2----");
-        } else if (this.currentPage + 1 > 1 && this.totalPages > 1) {
-          this.disableMoveForwards = false;
-          this.disableMoveBackwards = false;
-          // console.log("3----");
-        }
-      }, 400);
+    nameOf(filePath) {
+      return filePath.split(/[\\/]/).pop();
     },
     async incrementPage() {
       this.currentPage++;
@@ -356,66 +354,61 @@ export default {
       await this.getImagesData();
     },
     async getImagesData() {
-      this.imagesPaths = [];
-      this.thumbnails = [];
-      this.textData = [];
-      this.disableEnableMovingButtons();
-      var current_uuid = LocalStorage.getItem(
-        "current_uuid__££__image_ocr_search2"
-      );
-      var data = [];
-      var _data = await window.indexedDb.pathsIndexed
-        .where("uuid")
-        .equals(current_uuid)
-        .toArray();
-      const _val1 = this.currentPage * this.imagesPerPage;
-      if (this.inSearchMode && this.isSearchByFileNameOn == true) {
-        _data = _data.filter((val) =>
-          val.img_path
-            .toLowerCase()
-            .includes(this.search_text.trim().toLowerCase())
-        );
-        for (var i = _val1; i < _val1 + this.imagesPerPage; i++) {
-          if (!_data[i]) {
-            break;
-          }
-          data.push(_data[i]);
+      const request = ++this.searchRequest;
+      const uuid = LocalStorage.getItem(selectedIndexKey);
+      if (!uuid) return;
+      try {
+        let rows = await window.indexedDb.pathsIndexed
+          .where("uuid")
+          .equals(uuid)
+          .toArray();
+        if (this.inSearchMode) {
+          const byName = this.isSearchByFileNameOn;
+          const index = getSavedIndexes().find((saved) => saved.uuid === uuid);
+          const locales = languages
+            .filter(({ ocr }) => !byName && index?.ocrLanguages?.includes(ocr))
+            .map(({ locale }) => locale);
+          const matches = makeTextMatcher(
+            this.search_text,
+            locales.length
+              ? locales
+              : [byName ? this.$i18n.locale : DEFAULT_LOCALE]
+          );
+          rows = rows.filter(({ img_path, text_data }) =>
+            matches(byName ? img_path : text_data)
+          );
         }
-      } else if (this.inSearchMode && this.isSearchByFileNameOn == false) {
-        _data = _data.filter((val) =>
-          val.text_data
-            .toLowerCase()
-            .includes(this.search_text.trim().toLowerCase())
+        const start = this.currentPage * this.imagesPerPage;
+        const page = rows.slice(start, start + this.imagesPerPage);
+        const thumbnails = await Promise.all(
+          page.map(({ img_path }) =>
+            window.imgSearchAPI.getImageThumbnail(img_path).catch(() => null)
+          )
         );
-        for (var i = _val1; i < _val1 + this.imagesPerPage; i++) {
-          if (!_data[i]) {
-            break;
-          }
-          data.push(_data[i]);
-        }
-      } else {
-        for (var i = _val1; i < _val1 + this.imagesPerPage; i++) {
-          if (!_data[i]) {
-            break;
-          }
-          data.push(_data[i]);
+        if (request !== this.searchRequest) return;
+        this.imagesPaths = page.map(({ img_path }) => img_path);
+        this.textData = page.map(({ text_data }) => text_data);
+        this.thumbnails = thumbnails;
+        this.totalResults = rows.length;
+        this.totalPages = Math.max(
+          1,
+          Math.ceil(rows.length / this.imagesPerPage)
+        );
+        this.showingImagesInPage = page.length;
+      } catch (error) {
+        console.error(error);
+        if (request === this.searchRequest) {
+          Notify.create({
+            type: "negative",
+            message: this.$t("search.failed"),
+          });
         }
       }
-      this.totalResults = _data.length;
-      this.totalPages =
-        parseInt(this.totalResults / this.imagesPerPage) +
-        (this.totalResults % this.imagesPerPage > 0 ? 1 : 0);
-      // console.log(this.totalPages);
-      var length =
-        data.length > this.imagesPerPage ? this.imagesPerPage : data.length;
-      for (var i = 0; i < length; i++) {
-        this.imagesPaths.push(data[i].img_path);
-        this.thumbnails.push(
-          await window.imgSearchAPI.getImageThumbnail(data[i].img_path)
-        );
-        this.textData.push(data[i].text_data);
-      }
-      this.showingImagesInPage = length;
+    },
+  },
+  watch: {
+    "$i18n.locale"() {
+      if (this.inSearchMode) this.getImagesData();
     },
   },
   async mounted() {

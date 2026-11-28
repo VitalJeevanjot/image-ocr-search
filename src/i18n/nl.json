@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "Terug",
+    "close": "Sluiten",
+    "apply": "Toepassen",
+    "copied": "Gekopieerd naar het klembord",
+    "copyFailed": "De paden konden niet worden gekopieerd."
+  },
+  "home": {
+    "start": "Start indexeren",
+    "help": "Hulp bij het gebruik",
+    "indexed": "Geïndexeerde paden ({count})",
+    "rename": "Naam wijzigen",
+    "renameIndex": "Naam van {name} wijzigen",
+    "searchIndex": "Index doorzoeken",
+    "deleteIndex": "Index verwijderen",
+    "deleteTitle": "Geïndexeerde gegevens verwijderen?",
+    "deleteFailed": "De index kon niet worden verwijderd."
+  },
+  "index": {
+    "pickFolders": "Mappen selecteren om te indexeren",
+    "copyPaths": "Geselecteerde paden kopiëren",
+    "stop": "Indexeren stoppen",
+    "workers": "OCR-processen: {count}",
+    "addWorker": "OCR-proces toevoegen",
+    "path": "Pad: {path}",
+    "scanFailed": "Indexeren kon niet worden voltooid. Probeer het opnieuw.",
+    "reindexFailed": "{name} kon niet opnieuw worden geïndexeerd. De opgeslagen resultaten blijven beschikbaar."
+  },
+  "search": {
+    "byName": "Zoek op bestandsnaam",
+    "byNameHint": "Bestandsnamen doorzoeken",
+    "query": "Zoekterm",
+    "run": "Zoek tekst",
+    "clear": "Zoekopdracht wissen",
+    "searching": "Zoeken: {query}",
+    "previous": "Vorige pagina",
+    "next": "Volgende pagina",
+    "jump": "Ga naar pagina",
+    "moreInfo": "Meer informatie",
+    "ocrText": "Herkende tekst",
+    "findInText": "Zoek in herkende tekst",
+    "failed": "De zoekresultaten konden niet worden geladen."
+  },
+  "error": {
+    "notFound": "Pagina niet gevonden",
+    "home": "Naar startpagina"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "uiLanguage": "Interfacetaal",
+    "systemDefault": "Systeemstandaard",
+    "ocrLanguages": "OCR-talen",
+    "ocrHint": "Kies de talen die voorkomen in de afbeeldingen die je scant.",
+    "ocrBusy": "Je kunt de OCR-talen wijzigen zodra het indexeren klaar is.",
+    "download": "{language} downloaden… {percent}%",
+    "prepare": "OCR-talen voorbereiden…",
+    "saveFailed": "De taalinstelling kon niet worden opgeslagen.",
+    "ocrFailed": "De gekozen OCR-talen konden niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+    "reindexTitle": "Opgeslagen mappen opnieuw indexeren?",
+    "reindexHint": "Scan je opgeslagen mappen opnieuw met de nieuwe OCR-talen om de doorzoekbare tekst bij te werken.",
+    "reindex": "Opgeslagen mappen opnieuw indexeren",
+    "reindexOne": "Dit item opnieuw indexeren",
+    "later": "Later"
+  },
+  "dialogs": {
+    "selectImage": "Selecteer een afbeelding",
+    "selectFolders": "Selecteer mappen met afbeeldingen",
+    "images": "Afbeeldingen"
+  },
+  "menu": {
+    "file": "Bestand",
+    "edit": "Bewerken",
+    "view": "Weergave",
+    "window": "Venster",
+    "about": "Over Image Search OCR",
+    "services": "Voorzieningen",
+    "hide": "Verberg Image Search OCR",
+    "hideOthers": "Verberg andere",
+    "unhide": "Toon alles",
+    "quit": "Stop",
+    "close": "Sluit venster",
+    "undo": "Maak ongedaan",
+    "redo": "Opnieuw",
+    "cut": "Knip",
+    "copy": "Kopieer",
+    "paste": "Plak",
+    "pasteAndMatchStyle": "Plak en pas stijl aan",
+    "delete": "Verwijder",
+    "selectAll": "Selecteer alles",
+    "reload": "Laad opnieuw",
+    "forceReload": "Forceer opnieuw laden",
+    "toggleDevTools": "Ontwikkelaarstools",
+    "resetZoom": "Ware grootte",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom uit",
+    "togglefullscreen": "Schakel schermvullende weergave",
+    "minimize": "Minimaliseer",
+    "zoom": "Vergroot venster",
+    "front": "Breng alles naar voren"
+  }
+}

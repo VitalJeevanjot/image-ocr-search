@@ -1,0 +1,103 @@
+{
+  "appName": "Image Search OCR",
+  "common": {
+    "back": "戻る",
+    "close": "閉じる",
+    "apply": "適用",
+    "copied": "クリップボードにコピーしました",
+    "copyFailed": "パスをコピーできませんでした。"
+  },
+  "home": {
+    "start": "インデックス作成を開始",
+    "help": "アプリの使い方",
+    "indexed": "登録済みのパス（{count}）",
+    "rename": "名前を変更",
+    "renameIndex": "{name} の名前を変更",
+    "searchIndex": "インデックスを検索",
+    "deleteIndex": "インデックスを削除",
+    "deleteTitle": "登録済みのデータを削除しますか？",
+    "deleteFailed": "インデックスを削除できませんでした。"
+  },
+  "index": {
+    "pickFolders": "登録するフォルダーを選択",
+    "copyPaths": "選択したパスをコピー",
+    "stop": "インデックス作成を停止",
+    "workers": "OCR ワーカー数：{count}",
+    "addWorker": "OCR ワーカーを追加",
+    "path": "パス：{path}",
+    "scanFailed": "インデックス作成を完了できませんでした。もう一度お試しください。",
+    "reindexFailed": "{name} を再登録できませんでした。保存済みの結果は引き続き利用できます。"
+  },
+  "search": {
+    "byName": "ファイル名で検索",
+    "byNameHint": "ファイル名を検索",
+    "query": "検索語",
+    "run": "テキストを検索",
+    "clear": "検索をクリア",
+    "searching": "検索中：{query}",
+    "previous": "前のページ",
+    "next": "次のページ",
+    "jump": "ページへ移動",
+    "moreInfo": "詳細",
+    "ocrText": "認識されたテキスト",
+    "findInText": "認識されたテキスト内を検索",
+    "failed": "検索結果を読み込めませんでした。"
+  },
+  "error": {
+    "notFound": "ページが見つかりません",
+    "home": "ホームへ戻る"
+  },
+  "settings": {
+    "title": "設定",
+    "uiLanguage": "表示言語",
+    "systemDefault": "システムの既定値",
+    "ocrLanguages": "OCR の言語",
+    "ocrHint": "スキャンする画像に含まれる言語を選んでください。",
+    "ocrBusy": "OCR の言語はインデックス作成が終わってから変更できます。",
+    "download": "{language} をダウンロード中… {percent}%",
+    "prepare": "OCR の言語を準備中…",
+    "saveFailed": "言語設定を保存できませんでした。",
+    "ocrFailed": "選択した OCR の言語を読み込めませんでした。接続を確認してもう一度お試しください。",
+    "reindexTitle": "保存済みフォルダーを再登録しますか？",
+    "reindexHint": "新しい OCR の言語で保存済みフォルダーを再スキャンすると、検索対象のテキストが更新されます。",
+    "reindex": "保存済みフォルダーを再登録",
+    "reindexOne": "この項目を再登録",
+    "later": "後で"
+  },
+  "dialogs": {
+    "selectImage": "画像を選択",
+    "selectFolders": "画像の入ったフォルダーを選択",
+    "images": "画像"
+  },
+  "menu": {
+    "file": "ファイル",
+    "edit": "編集",
+    "view": "表示",
+    "window": "ウインドウ",
+    "about": "Image Search OCR について",
+    "services": "サービス",
+    "hide": "Image Search OCR を隠す",
+    "hideOthers": "ほかを隠す",
+    "unhide": "すべてを表示",
+    "quit": "終了",
+    "close": "ウインドウを閉じる",
+    "undo": "取り消す",
+    "redo": "やり直す",
+    "cut": "切り取り",
+    "copy": "コピー",
+    "paste": "ペースト",
+    "pasteAndMatchStyle": "ペーストしてスタイルを合わせる",
+    "delete": "削除",
+    "selectAll": "すべてを選択",
+    "reload": "再読み込み",
+    "forceReload": "強制再読み込み",
+    "toggleDevTools": "開発者ツール",
+    "resetZoom": "実際のサイズ",
+    "zoomIn": "拡大",
+    "zoomOut": "縮小",
+    "togglefullscreen": "フルスクリーンを切り替える",
+    "minimize": "しまう",
+    "zoom": "ウインドウを拡大",
+    "front": "すべてを手前に移動"
+  }
+}

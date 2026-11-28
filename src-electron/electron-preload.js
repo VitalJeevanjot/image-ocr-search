@@ -64,7 +64,16 @@ contextBridge.exposeInMainWorld("imgSearchAPI", {
   increaseWorkerByOne: async () => {
     return await ipcRenderer.invoke("increase-workers");
   },
-  getTotalNumberOfWorkers: async () => {
-    return await ipcRenderer.invoke("get-number-of-workers");
+  getTotalNumberOfWorkers: () => ipcRenderer.invoke("get-number-of-workers"),
+  getSettings: () => ipcRenderer.invoke("get-settings"),
+  setUiLocale: (locale) => ipcRenderer.invoke("set-ui-locale", locale),
+  setOcrLanguages: (languages) =>
+    ipcRenderer.invoke("set-ocr-languages", languages),
+  listIndexImages: (folders) =>
+    ipcRenderer.invoke("list-index-images", folders),
+  onOcrDownloadProgress: (callback) => {
+    const listener = (event, progress) => callback(progress);
+    ipcRenderer.on("ocr-download-progress", listener);
+    return () => ipcRenderer.removeListener("ocr-download-progress", listener);
   },
 });
